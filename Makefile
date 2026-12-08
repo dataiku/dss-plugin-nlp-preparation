@@ -5,7 +5,7 @@ archive_file_name="dss-plugin-${plugin_id}-${plugin_version}.zip"
 
 plugin:
 	@echo "[START] Archiving plugin to dist/ folder..."
-	@cat plugin.json | json_pp > /dev/null
+	@python3 -m json.tool plugin.json > /dev/null
 	@rm -rf dist
 	@mkdir dist
 	@git archive -v -9 --format zip -o dist/${archive_file_name} HEAD
